@@ -1,17 +1,21 @@
 # Fraud Detection & Analytics Delivery Platform
 
-[![Verified portfolio build](https://github.com/Sreejith4554/fraud-detection-analytics-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Sreejith4554/fraud-detection-analytics-platform/actions/workflows/ci.yml)
+[![Build and integration checks](https://github.com/Sreejith4554/fraud-detection-analytics-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Sreejith4554/fraud-detection-analytics-platform/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Sreejith4554/fraud-detection-analytics-platform/actions/workflows/codeql.yml/badge.svg)](https://github.com/Sreejith4554/fraud-detection-analytics-platform/actions/workflows/codeql.yml)
 
-A working end-to-end portfolio proof-of-concept demonstrating how a machine-learning fraud model can be delivered as a tested, containerized analytics platform with API inference, PostgreSQL persistence, transactional alert creation, operational analytics, automated quality gates, and reproducible release evidence.
+Fraud teams need more than a model score. They need a reliable way to evaluate a transaction, flag it for review, trace the decision and record the investigation outcome. I built this end-to-end fraud detection and analytics platform around that workflow, bringing together model inference, operational controls, PostgreSQL persistence and an analyst-facing Streamlit interface.
 
-> **Portfolio proof-of-concept — not a production banking system.**
+**Delivery ownership:** Sreejith Sivakumar | Data and ML pipeline, API integration, investigation workflow, release governance and verification.
+
+The platform turns a validated machine-learning model into a working, containerized service with a documented path from data acceptance to release verification.
+
+> **Runtime scope:** Local evaluation and human-review workflow.
 >
 > Runtime demonstrations use validation-data replays and explicitly labelled synthetic inputs. Model outputs must not be used for real financial decisions.
 
 ---
 
-## Latest verified release — v1.2.0
+## Latest verified release: v1.2.0
 
 **[Official release](https://github.com/Sreejith4554/fraud-detection-analytics-platform/releases/tag/v1.2.0)** · **[Technical delivery case study](docs/portfolio-case-study.md)**
 
@@ -19,13 +23,11 @@ Version 1.2.0 adds persisted fraud-review investigations, append-only notes, con
 
 **Verification:** 95 local PostgreSQL-backed tests passed (0 failures/skips); post-merge GitHub integration, Docker Compose, and CodeQL checks passed (3/3); revision-3 migration and isolated database restore verified; browser acceptance completed with a synthetic alert and persisted investigation. The original OPEN demonstration alert remained intact.
 
-**Scope:** Portfolio proof-of-concept only; not an authenticated production banking or fraud decision-making system.
+The release is verified for local evaluation. Production banking integration, authenticated investigator access and regulatory validation are outside its current scope.
 
-## What this project demonstrates
+## Platform capabilities
 
-This project goes beyond training a machine-learning model in a notebook. It treats the model as one component in a broader software-delivery system.
-
-The implemented platform demonstrates:
+The platform handles the complete path from transaction scoring to a documented review outcome. Its implementation includes:
 
 - reproducible dataset validation and partitioning
 - model training, selection, and held-out evaluation
@@ -49,7 +51,7 @@ The implemented platform demonstrates:
 - Dependabot dependency monitoring
 - evidence-backed technical and release documentation
 
-The implementation is an AI-assisted portfolio engineering project inspired by research from Sreejith Sivakumar's MBA dissertation. It was built separately from the dissertation and is not presented as employment experience or as a production banking implementation.
+The work builds on fraud-detection research from my MBA dissertation. I extended that research into an operational application, defining the data and model validation gates, API and database contracts, analyst workflow, integration testing and release criteria. The dataset, implementation decisions and verification records are documented for reproducibility.
 
 ---
 
@@ -117,7 +119,7 @@ See [architecture documentation](docs/architecture/design.md) for the detailed d
 
 ## Working application
 
-The platform runs as an integrated application rather than as a static case study.
+The application connects model inference, persistent records and review operations through a common API.
 
 Transactions can pass through the FastAPI inference service, receive a model score and review decision, be persisted in PostgreSQL, create an alert when the review threshold is reached, and appear in the Streamlit analytics interface.
 
@@ -125,7 +127,7 @@ Transactions can pass through the FastAPI inference service, receive a model sco
 
 ![Fraud Detection and Analytics Delivery Platform dashboard showing processed transactions, review flags, stored alerts, and model-score distribution](docs/images/dashboard-overview.png)
 
-*Historical local portfolio demonstration screenshot with 104 persisted predictions. Validation-partition replay records were selected sequentially without using ground-truth labels. One explicitly synthetic, out-of-distribution stress input was used to exercise the alert path. These records are not real financial transactions.*
+*Historical local verification screenshot with 104 persisted predictions. Validation-partition replay records were selected sequentially without using ground-truth labels. One explicitly synthetic, out-of-distribution stress input was used to exercise the alert path. These records are not real financial transactions.*
 
 The historical screenshot reports:
 
@@ -137,7 +139,7 @@ The historical screenshot reports:
 - processing activity
 - recent prediction history
 
-The flagged share is deliberately **not described as a fraud rate**. It measures the share of demonstration predictions that crossed the configured review threshold. Investigation dispositions, where present, are human review outcomes in this proof-of-concept and are not treated as independently established fraud ground truth.
+The flagged share is deliberately **not described as a fraud rate**. It measures the share of demonstration predictions that crossed the configured review threshold. Investigation dispositions, where present, are human review outcomes in the local review workflow and are not treated as independently established fraud ground truth.
 
 ### Persisted review alert
 
@@ -179,7 +181,7 @@ The stress input is intentionally extreme and out-of-distribution. The model and
 
 ## Current verification status
 
-The core proof-of-concept is working and verified.
+The core application is working and verified in the documented local environment.
 
 | Capability | Status |
 | --- | --- |
@@ -503,7 +505,7 @@ Displays persisted alerts with:
 
 The queue supports OPEN and RESOLVED alert views. For an OPEN alert, a reviewer can start a persisted investigation, append investigation notes, select a controlled disposition, and close the investigation through the API-backed dashboard workflow. Closing an investigation atomically resolves its associated alert. Direct alert resolution remains available when no active investigation exists.
 
-The controlled dispositions are CONFIRMED_FRAUD, FALSE_POSITIVE, and INCONCLUSIVE. They represent human review outcomes in this portfolio proof-of-concept; they are not model labels or independently established ground truth.
+The controlled dispositions are CONFIRMED_FRAUD, FALSE_POSITIVE, and INCONCLUSIVE. They represent human review outcomes in the local review workflow; they are not model labels or independently established ground truth.
 
 Authentication/authorization, analyst identity, analyst assignment, and analyst audit history are not implemented in this phase.
 
@@ -523,7 +525,7 @@ See [dashboard delivery documentation](docs/phase-7-dashboard.md).
 
 ---
 
-## Deterministic portfolio demo data
+## Reproducible evaluation data
 
 The repository includes:
 
@@ -531,7 +533,7 @@ The repository includes:
 scripts/seed_demo.py
 ```
 
-This utility populates the local portfolio dashboard by replaying sequential rows from the **validation partition** through the real `/predict` API.
+This utility populates the local dashboard by replaying sequential rows from the **validation partition** through the real `/predict` API.
 
 Important controls:
 
@@ -812,7 +814,7 @@ The repository intentionally preserves decisions, verification evidence, and inc
 
 ## What is verified
 
-The current proof-of-concept verifies:
+The current implementation has verified:
 
 - dataset validation and reproducibility
 - held-out model evaluation
@@ -865,7 +867,7 @@ This project deliberately does **not** claim:
 - external penetration testing
 - regulatory or compliance certification
 
-Those would require additional requirements, infrastructure, security engineering, operational controls, governance, and validation beyond the scope of this portfolio proof-of-concept.
+Those would require additional requirements, infrastructure, security engineering, operational controls, governance, and validation beyond the verified local release scope.
 
 ---
 
@@ -891,11 +893,9 @@ These are roadmap opportunities rather than claims about the current implementat
 
 ---
 
-## Project positioning
+## End-to-end delivery
 
-This repository should be evaluated as a **working engineering and technical-delivery proof-of-concept**, not simply as an ML notebook or research case study.
-
-It demonstrates an end-to-end path from:
+I managed the dependencies between model quality, service reliability, data persistence and the analyst experience as one connected delivery lifecycle:
 
 ```text
 requirements
@@ -923,15 +923,13 @@ The focus is therefore not only model accuracy, but also integration, dependenci
 
 ---
 
-## Author
+## Ownership and delivery approach
 
-**Sreejith Sivakumar**
+**Sreejith Sivakumar, creator and maintainer.**
 
-Project focus:
+My responsibility covers the scope, workstream dependencies, data and API contracts, quality gates, operational readiness and release evidence. I maintain the implementation and its documentation so the decisions, test results and known limitations can be reviewed and reproduced.
 
-**Technical project delivery · System integration · API/data workflows · Release governance · Analytics · Project & business operations**
-
-Implementation developed as an AI-assisted portfolio project with engineering decisions, verification evidence, limitations, and corrections documented in the repository.
+[GitHub profile](https://github.com/Sreejith4554) · [LinkedIn](https://www.linkedin.com/in/sreejithsivakumar)
 
 ---
 
