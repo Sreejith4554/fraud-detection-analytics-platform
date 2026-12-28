@@ -1,5 +1,7 @@
 # Fraud Detection & Analytics Delivery Platform
 
+![Project overview: Fraud Detection & Risk Analytics](assets/project-banner.svg)
+
 [![Build and integration checks](https://github.com/Sreejith4554/fraud-detection-analytics-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Sreejith4554/fraud-detection-analytics-platform/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Sreejith4554/fraud-detection-analytics-platform/actions/workflows/codeql.yml/badge.svg)](https://github.com/Sreejith4554/fraud-detection-analytics-platform/actions/workflows/codeql.yml)
 
@@ -14,6 +16,10 @@ The platform turns a validated machine-learning model into a working, containeri
 > Runtime demonstrations use validation-data replays and explicitly labelled synthetic inputs. Model outputs must not be used for real financial decisions.
 
 ---
+
+## Build health
+
+The latest [Verified portfolio build](https://github.com/Sreejith4554/fraud-detection-analytics-platform/actions/runs/50619217027) passed the dependency audit and static checks, but failed in the external Kaggle dataset metadata lookup. CodeQL passed its separate [latest run](https://github.com/Sreejith4554/fraud-detection-analytics-platform/actions/runs/52304453382). A current full build is not yet verified. The historical v1.2.0 release evidence below remains valid for its recorded release.
 
 ## Latest verified release: v1.2.0
 

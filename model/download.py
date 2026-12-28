@@ -2,6 +2,7 @@
 import hashlib
 import json
 import shutil
+import urllib.parse
 import urllib.request
 import zipfile
 from datetime import datetime, timezone
@@ -9,7 +10,38 @@ from pathlib import Path
 
 URL = 'https://www.kaggle.com/api/v1/datasets/download/mlg-ulb/creditcardfraud?datasetVersionNumber=3'
 EXPECTED_SHA256 = '76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89'
-METADATA = 'https://www.kaggle.com/api/v1/datasets/list?search=creditcardfraud'
+METADATA = 'https://www.kaggle.com/api/v1/datasets/list'
+DATASET_REF = 'mlg-ulb/creditcardfraud'
+EXPECTED_LICENSE = 'Database: Open Database, Contents: Database Contents'
+METADATA_PAGE_LIMIT = 5
+
+
+def find_source():
+    """Use publisher-scoped, bounded search; never accept an approximate match."""
+    for page in range(1, METADATA_PAGE_LIMIT + 1):
+        params = urllib.parse.urlencode({
+            'user': 'mlg-ulb', 'search': 'creditcardfraud', 'page': page,
+        })
+        try:
+            with urllib.request.urlopen(f'{METADATA}?{params}', timeout=60) as response:
+                items = json.load(response)
+        except (OSError, ValueError) as exc:
+            raise SystemExit('Publisher metadata unavailable; retry or review Kaggle access.') from exc
+        if not isinstance(items, list):
+            raise SystemExit('Unexpected publisher metadata format; manual source review required.')
+        if not items:
+            break
+        for item in items:
+            if not isinstance(item, dict):
+                raise SystemExit('Unexpected publisher metadata entry; manual source review required.')
+            if item.get('ref') == DATASET_REF:
+                if item.get('licenseName') != EXPECTED_LICENSE:
+                    raise SystemExit('Publisher licence changed; manual source review required.')
+                if not item.get('url') or not item.get('ownerName'):
+                    raise SystemExit('Publisher provenance is incomplete; manual source review required.')
+                return item
+    raise SystemExit('Pinned publisher dataset not found; manual source review required.')
+
 
 
 def main():
@@ -18,11 +50,7 @@ def main():
     target = raw / 'creditcard.csv'
     if target.exists():
         raise SystemExit('Raw file already exists; refusing to overwrite. Validate it instead.')
-    with urllib.request.urlopen(METADATA, timeout=60) as response:
-        source = next(x for x in json.load(response) if x['ref'] == 'mlg-ulb/creditcardfraud')
-    expected_license = 'Database: Open Database, Contents: Database Contents'
-    if source['licenseName'] != expected_license:
-        raise SystemExit('Publisher licence changed; manual source review required.')
+    source = find_source()
     archive = raw / 'download.zip.part'
     try:
         with urllib.request.urlopen(URL, timeout=120) as response, archive.open('wb') as output:
